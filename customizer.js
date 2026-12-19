@@ -63,14 +63,16 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x555566, 2.4));
 const light = new THREE.DirectionalLight(0xffffff, 2.5);
 light.position.set(3, 4, 5);
 scene.add(light);
+function render() { renderer.render(scene, camera); }
+orbit.addEventListener('change', render);
 function resize() {
   renderer.setSize(view.clientWidth, view.clientHeight);
   camera.aspect = view.clientWidth / view.clientHeight;
   camera.updateProjectionMatrix();
+  render();
 }
 new ResizeObserver(resize).observe(view);
 resize();
-renderer.setAnimationLoop(() => { orbit.update(); renderer.render(scene, camera); });
 
 function addBreastTargets(mesh) {
   const geometry = mesh.geometry;
@@ -116,6 +118,7 @@ function apply() {
       mesh.morphTargetInfluences[target.index] = targetWeight(target, values);
     }
   }
+  render();
 }
 
 function syncInputs() {
@@ -182,6 +185,7 @@ function setView(kind) {
     camera.position.copy(orbit.target).add(kind === 'side' ? new THREE.Vector3(distance, 0, distance * 0.25) : new THREE.Vector3(0, 0, distance));
   }
   orbit.update();
+  render();
   for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === kind));
 }
 

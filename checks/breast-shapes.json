@@ -1,0 +1,254 @@
+{
+  "body_vertices": 50471,
+  "body_triangles": 81852,
+  "affected_vertices": 1825,
+  "edit_bounds": {
+    "min": [
+      -0.10656938701868057,
+      1.0891097784042358,
+      0.045189402997493744
+    ],
+    "max": [
+      0.10656938701868057,
+      1.2348097562789917,
+      0.11674519628286362
+    ]
+  },
+  "cases": [
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": -1,
+        "Breast lift": -1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.5705850720405579,
+      "max_movement_mm": 17.53493309020996,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": -1,
+        "Breast lift": -1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.7236687541007996,
+      "max_movement_mm": 25.36154556274414,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": 1,
+        "Breast lift": -1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.604886531829834,
+      "max_movement_mm": 13.941338539123535,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": 1,
+        "Breast lift": -1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.7236687541007996,
+      "max_movement_mm": 30.427623748779297,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": -1,
+        "Breast lift": 1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.6483653783798218,
+      "max_movement_mm": 16.41014289855957,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": -1,
+        "Breast lift": 1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.8412822484970093,
+      "max_movement_mm": 24.250438690185547,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": 1,
+        "Breast lift": 1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.658008873462677,
+      "max_movement_mm": 15.28675651550293,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": 1,
+        "Breast lift": 1,
+        "Breast spacing": -1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.8412822484970093,
+      "max_movement_mm": 32.12051773071289,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": -1,
+        "Breast lift": -1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.6577333211898804,
+      "max_movement_mm": 17.52434539794922,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": -1,
+        "Breast lift": -1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.7989935874938965,
+      "max_movement_mm": 25.364152908325195,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": 1,
+        "Breast lift": -1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.6658919453620911,
+      "max_movement_mm": 13.938457489013672,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": 1,
+        "Breast lift": -1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.7989935874938965,
+      "max_movement_mm": 30.398902893066406,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": -1,
+        "Breast lift": 1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.6560311913490295,
+      "max_movement_mm": 16.387922286987305,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": -1,
+        "Breast lift": 1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.96224445104599,
+      "max_movement_mm": 24.262582778930664,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": -1,
+        "Upper fullness": 1,
+        "Breast lift": 1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.6810947060585022,
+      "max_movement_mm": 15.284463882446289,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 1,
+        "Upper fullness": 1,
+        "Breast lift": 1,
+        "Breast spacing": 1
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.9947385787963867,
+      "max_movement_mm": 32.08045959472656,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 0,
+        "Upper fullness": 0,
+        "Breast lift": 0,
+        "Breast spacing": 0
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 1.0,
+      "max_movement_mm": 0.0,
+      "outside_chest_exact": true
+    },
+    {
+      "controls": {
+        "Breast size": 0.6,
+        "Upper fullness": 0.5,
+        "Breast lift": 0.2,
+        "Breast spacing": 0
+      },
+      "flipped_triangles": 0,
+      "new_collapsed_triangles": 0,
+      "min_area_ratio": 0.9476141929626465,
+      "max_movement_mm": 16.705656051635742,
+      "outside_chest_exact": true
+    }
+  ],
+  "source_git_blob": "f7b2fa004e27eda6b236a33738fd342ee449f3fd"
+}

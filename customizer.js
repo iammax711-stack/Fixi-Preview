@@ -78,6 +78,8 @@ function addBreastTargets(mesh) {
   const geometry = mesh.geometry;
   if (!geometry.morphTargetsRelative) throw new Error('Expected relative shape targets.');
   const base = geometry.attributes.position;
+  const sourcePosition = new Float32Array(base.array);
+  const sourceNormal = new Float32Array(geometry.attributes.normal.array);
   const targets = createBreastDeltas(base.array);
   const work = new THREE.BufferGeometry();
   if (geometry.index) work.setIndex(geometry.index.clone());
@@ -85,24 +87,20 @@ function addBreastTargets(mesh) {
   work.computeVertexNormals();
   const referenceNormals = new Float32Array(work.attributes.normal.array);
   for (const target of targets) {
-    const i = geometry.morphAttributes.position.length;
-    const position = new THREE.BufferAttribute(target.delta, 3);
-    position.name = target.name;
-    geometry.morphAttributes.position.push(position);
     const workPosition = work.attributes.position;
     for (let k = 0; k < base.array.length; k++) workPosition.array[k] = base.array[k] + target.delta[k];
     work.computeVertexNormals();
     const normalDelta = new Float32Array(referenceNormals.length);
     for (let k = 0; k < normalDelta.length; k++) normalDelta[k] = work.attributes.normal.array[k] - referenceNormals[k];
-    const normal = new THREE.BufferAttribute(normalDelta, 3);
-    normal.name = target.name;
-    geometry.morphAttributes.normal.push(normal);
-    mesh.morphTargetDictionary[target.name] = i;
-    mesh.morphTargetInfluences.push(0);
-    target.index = i;
+    target.normalDelta = normalDelta;
   }
   work.dispose();
   mesh.userData.breastTargets = targets;
+  const components = [];
+  for (let k = 0; k < sourcePosition.length; k++) {
+    if (targets.some(target => target.delta[k] !== 0 || target.normalDelta[k] !== 0)) components.push(k);
+  }
+  mesh.userData.breastBuffers = { sourcePosition, sourceNormal, components };
   geometry.computeBoundingBox();
   geometry.computeBoundingSphere();
 }
@@ -114,8 +112,26 @@ function apply() {
       const i = mesh.morphTargetDictionary[control.name];
       if (i !== undefined) mesh.morphTargetInfluences[i] = values[control.name];
     }
-    for (const target of mesh.userData.breastTargets || []) {
-      mesh.morphTargetInfluences[target.index] = targetWeight(target, values);
+    const buffers = mesh.userData.breastBuffers;
+    if (buffers) {
+      const position = mesh.geometry.attributes.position;
+      const normal = mesh.geometry.attributes.normal;
+      // Apply the local sculpt to the base buffers, retaining the source body morphs.
+      // Reset edited components first, so repeated adjustments cannot accumulate drift.
+      for (const k of buffers.components) {
+        position.array[k] = buffers.sourcePosition[k];
+        normal.array[k] = buffers.sourceNormal[k];
+      }
+      for (const target of mesh.userData.breastTargets) {
+        const weight = targetWeight(target, values);
+        if (!weight) continue;
+        for (const k of buffers.components) {
+          position.array[k] += target.delta[k] * weight;
+          normal.array[k] += target.normalDelta[k] * weight;
+        }
+      }
+      position.needsUpdate = true;
+      normal.needsUpdate = true;
     }
   }
   render();

@@ -1,0 +1,9 @@
+$meta
+  title = Character Foundry — Modular Character Creator
+  description = Combine compatible sculpted body parts, save the exact recipe, and render sixteen aligned reference views. Adult humanoid starter kits.
+  header
+    mode = minimal
+
+generateText = {import:ai-text-plugin}
+generateImage = {import:text-to-image-plugin}
+kv = {import:kv-plugin}

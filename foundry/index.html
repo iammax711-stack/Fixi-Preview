@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="src/style.css">
+<div id="appEl" class="foundry">
+  <header><div><span class="eyebrow">A NEW GAME · CHARACTER CREATOR</span><h1>Character Foundry</h1></div><span class="badge">Modular creator · 0.2</span></header>
+  <p class="intro">Build from compatible sculpted parts. Save the exact combination and render every reference from it.</p>
+  <div id="statusEl" class="status" role="status">Loading character tools…</div>
+  <div class="layout">
+    <section class="panel controls" aria-label="Character settings">
+      <div class="section-heading"><h2>Identity</h2><span id="lockStateEl">Draft</span></div>
+      <label>Name<input id="nameInput" maxlength="100" value="Unnamed character"></label>
+      <div class="pair"><label>Species<select id="speciesInput"><option value="human">Human</option><option value="demon">Demon · construction template</option><option value="dragonfolk">Dragonfolk · construction template</option></select></label><label>Body base<select id="baseInput"><option value="female">Adult female</option><option value="male">Adult male</option></select></label></div>
+      <div class="seed-row"><label>Generation seed<input id="seedInput" value="8127" maxlength="1000"></label><button id="shuffleBtn" title="Choose a new seed">↻</button></div>
+      <button id="generateBtn" class="primary" disabled>Generate master</button>
+      <p class="hint">A seed recreates this template’s parameters. Saved characters keep their own permanent ID.</p>
+      <fieldset id="appearanceFields"><legend>Body parts</legend>
+        <p class="hint">Choose sculpted pieces that fit this body family. Arms include hands; feet include footwear. The head has one sculpted shape in this starter library.</p>
+        <label>Head<select id="headPartInput"></select></label><label>Torso<select id="torsoPartInput"></select></label><label>Arms and hands<select id="armsPartInput"></select></label><label>Legs<select id="legsPartInput"></select></label><label>Feet<select id="feetPartInput"></select></label>
+        <p class="hint">Human, demon and dragonfolk currently share the same humanoid body kit. Fantasy features remain construction previews.</p>
+        <label>Height <output id="heightValue">175 cm</output><input id="heightInput" type="range" min="150" max="205" value="175"></label>
+        <label>Body width <output id="widthValue">100%</output><input id="widthInput" type="range" min="90" max="110" value="100"></label>
+        <label>Head width <output id="headValue">100%</output><input id="headInput" type="range" min="90" max="112" value="100"></label>
+        <label>Hair<select id="hairInput"><option value="buzzed">Short</option><option value="parted">Parted</option><option value="long">Long</option><option value="buns">Buns</option></select></label>
+        <div class="colors"><label>Skin<input id="skinInput" type="color"></label><label>Hair<input id="hairColorInput" type="color"></label><label>Eyes<input id="eyesInput" type="color"></label></div>
+        <div id="anatomyFields" hidden><div class="pair"><label>Horns<select id="hornsInput"><option value="0">None</option><option value="2">Two</option><option value="4">Four</option></select></label><label>Wings<select id="wingsInput"><option value="0">None</option><option value="2">Two</option></select></label></div><label class="check"><input id="tailInput" type="checkbox">Tail</label></div>
+        <button id="applyBtn">Apply appearance</button>
+      </fieldset>
+      <div class="button-row"><button id="saveBtn" disabled>Save draft</button><button id="variantBtn" disabled>Create variant</button></div>
+      <details><summary>Profile and AI concepts</summary>
+        <p class="hint">AI images are design candidates. They cannot replace the approved 3D reference set.</p>
+        <label>Profile direction<textarea id="directionInput" rows="2" maxlength="1000" placeholder="Optional personality or naming direction"></textarea></label>
+        <div class="button-row"><button id="profileBtn">AI profile</button><button id="conceptBtn">AI concept</button><button id="cancelAiBtn" hidden>Stop AI</button></div>
+        <label>Voice<textarea id="voiceInput" rows="2" maxlength="1500"></textarea></label><label>Values<textarea id="valuesInput" rows="2" maxlength="1500"></textarea></label><label>Motivation<textarea id="motivationInput" rows="2" maxlength="1500"></textarea></label>
+        <div id="conceptsEl"></div>
+      </details>
+    </section>
+    <section class="panel stage" aria-label="Character master and references">
+      <div class="stage-head"><div><h2>Sculpted modular parts · cel shading</h2><p id="masterLabelEl" class="hint">No master loaded</p></div><span class="badge">Orthographic camera</span></div>
+      <div id="viewportEl" class="viewport"></div>
+      <div class="toolbar"><div class="button-row"><button id="bodyViewBtn" class="selected">Full body</button><button id="headViewBtn">Head</button><button id="frontBtn">Front</button><button id="backBtn">Back</button></div><label>Pose<select id="poseInput"><option value="T">Reference T-pose</option><option value="relaxed">Arms relaxed</option><option value="reach">Reach</option><option value="turn">Turn head</option></select></label></div>
+      <p class="hint stage-hint">Drag to turn the camera. Poses use the same master. Fantasy attachments are an early construction system; visual refinement is still required.</p>
+      <div class="reference-actions"><button id="referencesBtn" class="primary" disabled>Render 16 reference views</button><button id="glbBtn" disabled>Export master GLB</button></div>
+      <div class="reference-title"><h2>Reference set</h2><span id="referenceCountEl">0 / 16</span></div>
+      <div id="referencesEl" class="reference-grid"><p class="empty">Eight head views and eight full-body views will appear here.</p></div>
+      <div class="approval"><label class="check"><input id="reviewedInput" type="checkbox">I reviewed all sixteen views for identity, anatomy, T-pose alignment and framing.</label><button id="approveBtn" disabled>Approve and lock baseline</button><p class="hint">Locking protects the profile and references. New designs start as separate variants.</p></div>
+    </section>
+    <aside class="panel library"><div class="section-heading"><h2>Saved characters</h2><button id="refreshBtn" title="Refresh saved characters">↻</button></div><div id="savedEl" class="saved-list"><p class="empty">No saved characters yet.</p></div><div class="button-row"><button id="exportBtn" disabled>Export character</button><button id="importBtn">Import character</button><input id="importInput" type="file" accept="application/json,.json" hidden></div><p class="hint">Your saved profiles and reference images are stored in this browser. Export characters to keep a separate backup.</p><details><summary>How consistency works</summary><p>Every reference is rendered from one model with one stored set of dimensions, materials, anatomy and style settings. Approving a baseline locks that record.</p><p>Different devices may produce slightly different pixels. Geometry and saved character parameters remain the same.</p><p>Model bases: Quaternius, CC0. Rendering: Three.js, MIT. Native AI: Perchance.</p></details></aside>
+  </div>
+  <dialog id="imageDialog"><button id="closeImageBtn">Close</button><img id="fullImageEl" alt="Reference view"><p id="fullImageLabelEl"></p></dialog>
+</div>
+<script type="module" src="src/app.js"></script>

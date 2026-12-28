@@ -1,11 +1,17 @@
-# Fixi Preview
+# Character Foundry
 
-[Open the body customizer](https://iammax711-stack.github.io/Fixi-Preview/).
+[Open the character creator](https://iammax711-stack.github.io/Fixi-Preview/).
 
-Five body controls adjust the waist, hips, shoulders, thighs and calves. Four additional controls adjust breast size, upper fullness, lift and spacing. Personal presets are loaded into the browser instead of being included in the public source. The viewer remembers the loaded starting shape and subsequent adjustments on that device; Reset returns to the loaded starting shape.
+The homepage now uses Character Foundry, a modular adult humanoid creator for A new game. It stores the exact selected parts, dimensions and colors and renders eight head views plus eight full-body T-pose views from the same master. Approved references are locked; changing the master requires a new review.
 
-Use Full body, Chest front and Chest side to inspect the result. Save preset downloads all nine values as JSON; Load preset also accepts the earlier five-control files. A saved preset stores settings, rather than exporting a new mesh. Preset links use a client-side URL fragment, which is removed after loading; loading and saving presets do not send their values to a server.
+The starter library contains 16 clothed torso, arm, leg and footwear pieces across female and male body families, one sculpted head per family, and four hairstyles. It is a foundation for a larger creator. Polished anime facial assets and proper species-specific anatomy still require more work; demon and dragonfolk options retain construction geometry.
 
-The original model remains embedded in `Fixi_OneFile_Customizer (1).html`. The viewer loads those exact bytes and adds smooth symmetric chest targets at runtime, including normal adjustments. The sculpted head, arms, back and lower body receive no new breast deformation. New breast controls at zero retain the original surface. These are static preview controls; rigged deformation is a separate task.
+## Source
 
-Geometry checks covered the supplied body preset with all 16 combinations of the breast slider endpoints, plus the unchanged and a moderate example. No new collapsed or reversed triangles were found, and vertices outside the chest edit stayed exactly fixed. The check results are in `checks/breast-shapes.json`.
+`index.html` is the GitHub Pages entry point. The portable Perchance source is in `foundry/`: use its `main.pjs`, its body-only `index.html`, and its `src/` tree together in Perchance. AI features use Perchance's native plugins and are disabled on this standalone site. Saved characters on this site use browser IndexedDB.
+
+Run `npm --prefix foundry test` for the identity, recipe and geometry checks. See `foundry/VALIDATION.md` for the measured test scope and `foundry/MODULAR_PARTS.md` for the anatomical library contract.
+
+Original Character Foundry integration is MIT. Three.js and Quaternius model licenses are retained in the source tree.
+
+The previous Fixi homepage is recoverable at commit `60a59666bcaf3ac1336729ee755bce1ad202a71a`. Existing legacy model files remain in this repository; the new creator does not load them.

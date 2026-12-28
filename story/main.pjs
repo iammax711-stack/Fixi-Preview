@@ -1,0 +1,7 @@
+$meta
+  title = Story Foundry — Cast, Story, Read
+  description = Build a permanent cast with saved seed recipes and approved references, write scenes, and read them as an illustrated story.
+  header
+    mode = minimal
+
+generateText = {import:ai-text-plugin}

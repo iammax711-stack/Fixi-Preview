@@ -1,0 +1,26 @@
+name: Story Foundry checks and build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Check character and story continuity
+        run: npm test
+      - name: Compile site and portable Perchance source
+        run: npm run build
+      - name: Verify committed homepage and package match the build
+        run: git diff --exit-code -- index.html story/perchance-source.zip
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: story-foundry-build
+          path: dist/
+          include-hidden-files: true
+          retention-days: 14

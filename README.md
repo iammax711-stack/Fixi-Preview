@@ -1,19 +1,22 @@
-# Character Foundry
+# Story Foundry
 
-[Open the character creator](https://iammax711-stack.github.io/Fixi-Preview/).
+[Open the story workspace](https://iammax711-stack.github.io/Fixi-Preview/).
 
-The homepage now uses Character Foundry, a modular adult humanoid creator for A new game. It stores the exact selected parts, dimensions and colors and renders eight head views plus eight full-body T-pose views from the same master. Approved references are locked; changing the master requires a new review.
+The homepage now uses **Cast → Story → Read**: create permanent character records, save master seed recipes and face/body references, write scenes linked to exact character designs, and read the story with approved illustrations. Custom species and anatomy descriptions are freeform. Dated changes preserve the baseline and earlier scene versions.
 
-The starter library contains 16 clothed torso, arm, leg and footwear pieces across female and male body families, one sculpted head per family, and four hairstyles. It is a foundation for a larger creator. Polished anime facial assets and proper species-specific anatomy still require more work; demon and dragonfolk options retain construction geometry.
+This 0.3 build is the workflow foundation. It stores imported production models and reference artwork; it does not yet generate anatomical bases or paint new clothing over a locked model. AI profile drafting and story continuation run in the native Perchance edition. Manual authoring and the reference workflow work on GitHub. See [the scope and source modules](story/README.md).
 
-## Source
+## Compile
 
-`index.html` is the GitHub Pages entry point. The portable Perchance source is in `foundry/`: use its `main.pjs`, its body-only `index.html`, and its `src/` tree together in Perchance. AI features use Perchance's native plugins and are disabled on this standalone site. Saved characters on this site use browser IndexedDB.
+Requires Node 22+ and Python 3, with no npm dependencies for the story workflow.
 
-The build passed 17 automated checks. Live Perchance checks covered both body families, matching 16-view sets, pose restoration, a 15 MB rigged GLB export, and a phone-width layout.
+```sh
+npm test
+npm run build
+```
 
-Run `npm --prefix foundry test` for the identity, recipe and geometry checks. See `foundry/VALIDATION.md` for the measured test scope and `foundry/MODULAR_PARTS.md` for the anatomical library contract.
+GitHub Actions runs continuity checks, rebuilds and uploads the compiled site and Perchance source as an artifact. The root page is generated from story/page.html and story/src/. Edit those sources, then rebuild. The build also produces [the portable Perchance source ZIP](story/perchance-source.zip).
 
-Original Character Foundry integration is MIT. Three.js and Quaternius model licenses are retained in the source tree.
+The earlier Character Foundry model editor remains available as [production tools](https://iammax711-stack.github.io/Fixi-Preview/model-lab.html). Earlier model files and repository history remain intact. Existing Foundry character saves are not automatically migrated into story projects.
 
-The previous Fixi homepage is recoverable at commit `60a59666bcaf3ac1336729ee755bce1ad202a71a`. Existing legacy model files remain in this repository; the new creator does not load them.
+Story projects and their uploaded assets are saved on the device. Export them for backup and transfer. Project code is public; local cast and story data is not uploaded to GitHub by the app.

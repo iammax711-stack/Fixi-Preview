@@ -23,7 +23,7 @@ The separately supplied **Character_Foundry_v0_2.html** embeds the scripts, mode
 
 For Perchance, keep `main.pjs`, `index.html` and the `src/` tree at their current relative paths in the persistent generator file tree. The HTML panel uses the small `index.html` body. Do not paste the large standalone HTML into the editor panel.
 
-The previous 0.1 source was tested in a live Perchance draft. **This 0.2 update has not been installed or visually tested in Perchance.** The exact current generator URL is needed to inspect and update the page in the user's screenshot. No public generator was published in this update.
+The previous 0.1 source was tested in a live Perchance draft. **This 0.2 update was loaded and visually tested in the existing Perchance draft on December 28, 2026.** The public GitHub Pages entry point is https://iammax711-stack.github.io/Fixi-Preview/. No new public Perchance generator was published in this update. The generic Perchance image-generator URL supplied by the user does not share the phone's unsaved creator edit.
 
 ## Use
 

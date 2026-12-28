@@ -10,6 +10,8 @@ The starter library contains 16 clothed torso, arm, leg and footwear pieces acro
 
 `index.html` is the GitHub Pages entry point. The portable Perchance source is in `foundry/`: use its `main.pjs`, its body-only `index.html`, and its `src/` tree together in Perchance. AI features use Perchance's native plugins and are disabled on this standalone site. Saved characters on this site use browser IndexedDB.
 
+The build passed 17 automated checks. Live Perchance checks covered both body families, matching 16-view sets, pose restoration, a 15 MB rigged GLB export, and a phone-width layout.
+
 Run `npm --prefix foundry test` for the identity, recipe and geometry checks. See `foundry/VALIDATION.md` for the measured test scope and `foundry/MODULAR_PARTS.md` for the anatomical library contract.
 
 Original Character Foundry integration is MIT. Three.js and Quaternius model licenses are retained in the source tree.
